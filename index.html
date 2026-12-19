@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examens blancs EPS (en ligne)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#eef2f7;color:#16202e;padding-bottom:70px}
+header{background:#0d47a1;color:#fff;padding:12px 82px;text-align:center;position:relative}
+header h1{margin:0;font-size:18px}
+header p{margin:3px 0 0;font-size:12px;opacity:.85}
+#homeBtn{display:none;position:absolute;left:8px;top:10px;border:0;border-radius:8px;background:rgba(255,255,255,.22);color:#fff;font-size:13px;font-weight:700;padding:7px 10px}
+nav{display:flex;position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+nav button{flex:1;border:0;background:#fff;padding:12px 4px;font-size:14px;font-weight:700;color:#455;border-bottom:3px solid transparent}
+nav button.on{color:#0d47a1;border-bottom-color:#ffc107}
+main{max-width:780px;margin:0 auto;padding:10px}
+.card{background:#fff;border-radius:12px;padding:10px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.btn{border:0;border-radius:10px;padding:10px 13px;font-size:14px;font-weight:700;cursor:pointer}
+.y{background:#ffc107;color:#222}.b{background:#0d47a1;color:#fff}.g{background:#e3e8ef;color:#222}.r{background:#c62828;color:#fff}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+label{display:block;font-size:12px;color:#456;font-weight:600}
+input,select{width:100%;padding:9px;border:1px solid #b9c3d1;border-radius:8px;font-size:15px;background:#fff;margin-top:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+h3{margin:0 0 8px;font-size:15px}
+.tag{font-size:12px;background:#e8eefb;color:#0d47a1;border-radius:6px;padding:2px 6px;font-weight:700}
+.tagF{background:#fde7f0;color:#ad1457}
+.rr{margin-top:6px;font-size:14px;min-height:20px}
+.rr b{color:#0d47a1;font-size:16px}
+.warn{color:#b26a00;font-size:12px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid #b9c3d1;background:#fff;border-radius:16px;padding:6px 12px;font-size:13px;font-weight:700}
+.chip.on{background:#0d47a1;color:#fff;border-color:#0d47a1}
+.atl{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;margin-bottom:8px;padding:14px}
+.small{font-size:12px;color:#567}
+table.tb{border-collapse:collapse;width:100%;font-size:13px}
+table.tb td,table.tb th{border:1px solid #cfd8e3;padding:5px;text-align:center}
+table.tb th{background:#e8eefb}
+.sc{overflow-x:auto}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:20;padding:10px;overflow:auto}
+#modal .box{background:#fff;border-radius:12px;padding:10px;max-width:900px;margin:0 auto}
+footer{text-align:center;font-size:11px;color:#678;margin:14px 0}
+hr{border:0;border-top:1px solid #dde4ee}
+.tile{display:block;width:100%;text-align:left;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15);padding:16px;margin-bottom:10px;cursor:pointer;border-left:6px solid #ffc107}
+.tile b{display:block;font-size:22px;color:#0d47a1}
+.tile .s{display:block;font-size:13px;color:#567;margin-top:3px}
+.tile .n{display:inline-block;margin-top:8px}
+.pc{display:grid;grid-template-columns:1fr repeat(3,64px);gap:5px;align-items:center;margin-top:5px;font-size:12px}
+.pc input{padding:6px}
+#status{background:#fff;border-bottom:1px solid #d5dcea;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px;color:#1b2430}
+#status button{background:none;border:1px solid #0b3a8f;color:#0b3a8f;border-radius:6px;padding:4px 8px;font-size:12px}
+#lock{position:fixed;inset:0;background:rgba(11,58,143,.97);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999}
+#lock .box{background:#fff;border-radius:14px;padding:20px;max-width:420px;width:100%;text-align:center;color:#1b2430}
+#lock h2{margin:0 0 8px;color:#0b3a8f;font-size:20px}
+#lock input{width:100%;padding:10px;border:1px solid #b9c4d8;border-radius:8px;font-size:16px;text-align:center;letter-spacing:2px;text-transform:uppercase;margin:10px 0}
+#lock .err{color:#c0282d;font-size:13px;min-height:18px}
+#lock .btn{width:100%;background:#ffc400;color:#1b2430;border:0;border-radius:10px;padding:14px;font-size:17px;font-weight:700;margin-top:6px}
+#lock .x{background:none;border:0;color:#0b3a8f;margin-top:8px;font-size:13px}
+@media print{#status,#lock{display:none!important}}
+</style>
+</head>
+<body>
+<header><button id="homeBtn" onclick="goHome()">⌂ Accueil</button><h1 id="ht">Examens blancs · EPS</h1><p id="hp">Choisis l'examen</p></header>
+<div id="status"><span id="stxt"></span><button id="sbtn" style="display:none">Entrer un code</button></div>
+<nav id="navb" style="display:none"><button id="n1" onclick="go('cand')">Candidats</button><button id="n2" onclick="go('atel')">Ateliers</button><button id="n3" onclick="go('res')">Résultats</button></nav>
+<main>
+<section id="s_home"></section>
+<section id="s_cand" style="display:none"></section>
+<section id="s_atel" style="display:none"></section>
+<section id="s_res" style="display:none"></section>
+<footer>Concepteur : HIEN A LANDRY · Orange Money : 64590931</footer>
+</main>
+<div id="modal"><div class="box" id="mbox"></div></div>
+
+<script>
+/* ================= BARÈMES ================= */
+function mk(s){var a=[];for(var i=0;i<23;i++)a.push(s+5*i);return a;}
+var BARBAC={
+ M:{c100:[12.0,12.2,12.4,12.6,12.8,13.0,13.2,13.4,13.6,13.8,14.0,14.2,14.4,14.6,14.8,15.0,15.2,15.4,15.6,15.8,16.0,16.2,16.4],
+    mid:mk(300),
+    lon:[5.30,5.15,5.00,4.90,4.80,4.70,4.60,4.50,4.40,4.30,4.20,4.10,4.00,3.90,3.80,3.70,3.60,3.50,3.40,3.30,3.20,3.10,3.00],
+    tri:[11.50,11.30,11.10,10.80,10.50,10.30,10.00,9.70,9.50,9.30,9.10,9.00,8.90,8.80,8.70,8.50,8.30,8.10,7.90,7.70,7.50,7.30,7.00],
+    hau:[1.70,1.65,1.60,1.55,1.50,1.45,1.40,1.35,1.30,1.25,1.20,1.15,1.10,1.05,1.00,0.95,0.92,0.90,0.87,0.85,0.82,0.80,0.77],
+    poi:[11.40,10.70,10.30,9.90,9.50,9.10,8.70,8.40,8.10,7.80,7.50,7.30,7.10,6.90,6.70,6.50,6.20,5.90,5.60,5.30,5.00,4.70,4.40]},
+ F:{c100:[14.0,14.3,14.6,14.9,15.1,15.4,15.6,15.9,16.1,16.4,16.7,16.9,17.0,17.2,17.4,17.6,17.8,18.0,18.3,18.6,18.9,19.1,19.3],
+    mid:mk(230),
+    lon:[4.40,4.30,4.15,4.00,3.85,3.70,3.55,3.45,3.30,3.15,3.10,3.05,3.00,2.95,2.90,2.85,2.80,2.75,2.70,2.65,2.60,2.40,2.20],
+    tri:[9.20,9.00,8.80,8.60,8.40,8.20,8.00,7.80,7.60,7.40,7.20,7.00,6.80,6.60,6.55,6.50,6.45,6.40,6.35,6.30,6.25,6.20,6.15],
+    hau:[1.50,1.45,1.40,1.36,1.33,1.30,1.27,1.24,1.21,1.18,1.15,1.10,1.05,1.00,0.95,0.90,0.87,0.85,0.82,0.80,0.77,0.75,0.72],
+    poi:[8.00,7.60,7.30,7.00,6.70,6.40,6.10,5.85,5.60,5.45,5.25,5.10,4.90,4.70,4.60,4.50,4.40,4.30,4.20,4.00,3.80,3.60,3.40]}
+};
+var BARBC={"M":{"c100":[9.9,10.2,10.3,10.5,10.7,10.9,11.2,11.5,11.8,12,12.2,12.3,12.5,12.7,12.9,13.1,13.3,13.4,13.5,13.6,13.7,13.8,13.9],"mid":[190,195,200,205,210,215,220,222,224,226,228,230,232,234,238,243,248,252,257,262,267,272,277],"lon":[5,4.95,4.9,4.8,4.6,4.4,4.2,4.1,4,3.85,3.7,3.6,3.5,3.45,3.4,3.35,3.3,3.2,3.1,3,2.9,2.8,2.7],"tri":[11,10.8,10.4,10,9.8,9.6,9.4,9.2,9,8.8,8.7,8.6,8.5,8.4,8.35,8.3,8.25,8.2,8.15,8.1,8.05,7.8,7.4],"hau":[1.6,1.55,1.5,1.45,1.4,1.35,1.3,1.25,1.2,1.15,1.1,1.05,1,0.95,0.9,0.85,0.8,0.75,0.7,0.65,0.6,0.55,0.5],"poi":[10.4,10,9.6,9.2,8.8,8.4,8,7.7,7.3,7,6.7,6.4,6.1,5.8,5.5,5.2,4.9,4.8,4.6,4.4,4.2,4,3.8]},"F":{"c100":[11.7,11.9,12.1,12.3,12.5,12.7,12.9,13.1,13.4,13.7,14,14.3,14.6,14.9,15.3,15.6,15.9,16.2,16.5,16.8,17.1,17.4,17.7],"mid":[170,173,175,177,180,185,190,195,200,205,210,220,230,234,235,236,237,238,239,240,241,242,243],"lon":[4.3,4.15,4,3.95,3.85,3.7,3.55,3.4,3.2,3.1,3,2.65,2.6,2.55,2.5,2.4,2.3,2.2,2.1,2,1.95,1.9,1.85],"tri":[9,8.7,8.5,8.3,8,7.7,7.4,7.1,6.9,6.7,6.6,6.5,6.45,6.4,6.35,6.3,6.25,6.2,6.15,6.1,6.05,6,5.95],"hau":[1.45,1.42,1.39,1.36,1.33,1.3,1.25,1.2,1.15,1.1,1.05,1,0.98,0.95,0.93,0.9,0.87,0.85,0.82,0.8,0.7,0.6,0.5],"poi":[8.5,8.1,7.8,7.4,7,6.6,6.4,6,5.7,5.5,5.3,5.1,4.9,4.8,4.7,4.5,4.3,4,3.85,3.5,3.45,3.4,3.2]}};
+var BARBEP={"M":{"c100":[12.1,12.3,12.5,12.7,12.9,13.1,13.3,13.5,13.7,13.9,14.1,14.3,14.5,14.7,14.9,15.1,15.3,15.5,15.7,15.9,16.1,16.3,16.5],"mid":[305,310,315,320,325,330,335,340,345,350,355,360,365,370,375,380,385,390,395,400,405,410,415],"lon":[5.2,5.1,5,4.85,4.75,4.65,4.55,4.45,4.35,4.25,4.15,4,3.9,3.8,3.7,3.6,3.4,3.3,3.2,3.1,3,2.9,2.8],"tri":[11.3,11.1,10.8,10.5,10.3,10,9.7,9.5,9.3,9.1,9,8.9,8.8,8.7,8.5,8.3,8.1,7.9,7.7,7.5,7.3,7,6.8],"hau":[1.65,1.6,1.55,1.5,1.45,1.4,1.35,1.3,1.25,1.2,1.15,1.1,1.05,1,0.95,0.92,0.9,0.87,0.85,0.82,0.8,0.77,0.75],"poi":[11,10.6,10.2,9.8,9.4,9,8.6,8.2,7.9,7.6,7.2,6.8,6.4,6.3,6.2,6,5.8,5.5,5.1,4.7,4.3,3.9,3.5]},"F":{"c100":[14.1,14.3,14.5,14.7,14.9,15.3,15.5,15.7,16,16.3,16.5,16.7,17,17.4,17.8,18.1,18.3,18.6,18.9,19.1,19.3,19.5,19.7],"mid":[240,245,250,255,260,265,270,275,280,285,290,295,300,305,310,315,320,325,330,335,340,345,350],"lon":[4.3,4.2,4.1,4,3.8,3.7,3.6,3.5,3.4,3.3,3.2,3.1,3,2.9,2.85,2.8,2.75,2.7,2.6,2.5,2.4,2.3,2.2],"tri":[9.1,9,8.7,8.4,8.2,8.1,7.9,7.7,7.5,7.3,7.1,6.9,6.7,6.6,6.5,6.4,6.35,6.3,6.25,6.2,6.15,6.1,6.05],"hau":[1.4,1.35,1.33,1.3,1.27,1.24,1.21,1.18,1.15,1.12,1.1,1.05,1,0.95,0.92,0.9,0.87,0.85,0.82,0.8,0.77,0.75,0.72],"poi":[8,7.7,7.4,7.1,6.7,6.3,5.9,5.5,5.3,5.1,4.9,4.6,4.3,4.1,3.9,3.7,3.6,3.5,3.4,3.3,3.2,3.1,3]}};
+
+/* ================= EXAMENS ================= */
+var AGES_BAC=[['16','16 ans et -'],['17','17 ans'],['18','18 ans'],['19','19 ans'],['20','20 ans'],['21','21 ans et +']];
+var EXAMS={
+ BEPC:{code:'BEPC',name:'BEPC',type:'three',bar:BARBC,shift:{'14':3,'15':2,'17':1,'19':0},
+  ages:[['14','14 ans et -'],['15','15-16 ans'],['17','17-18 ans'],['19','19 ans et +']],defAge:'17',
+  groups:[['19 ans et +',0],['17-18 ans',1],['15-16 ans',2],['14 ans et -',3]],
+  lab:{c100:'80 m',mid:'800 m (filles) / 1000 m (garçons)',poi:'Lancer de poids (3 kg filles / 4 kg garçons)'},
+  midF:'800 m',midM:'1000 m',poiF:'Poids (3 kg)',poiM:'Poids (4 kg)',tot:60,
+  sub:'3 épreuves : course, saut ou lancer, gymnastique · total /60'},
+ CAP:{code:'CAP',name:'CAP',type:'three',bar:BARBC,shift:{'14':3,'15':2,'17':1,'19':0},
+  ages:[['14','14 ans et -'],['15','15-16 ans'],['17','17-18 ans'],['19','19 ans et +']],defAge:'17',
+  groups:[['19 ans et +',0],['17-18 ans',1],['15-16 ans',2],['14 ans et -',3]],
+  lab:{c100:'80 m',mid:'800 m (filles) / 1000 m (garçons)',poi:'Lancer de poids (3 kg filles / 4 kg garçons)'},
+  midF:'800 m',midM:'1000 m',poiF:'Poids (3 kg)',poiM:'Poids (4 kg)',tot:60,
+  sub:'3 épreuves : course, saut ou lancer, gymnastique · total /60'},
+ BEP:{code:'BEP',name:'BEP',type:'three',bar:BARBEP,shift:{'16':3,'17':2,'19':1,'21':0},
+  ages:[['16','16 ans et -'],['17','17-18 ans'],['19','19-20 ans'],['21','21 ans et +']],defAge:'17',
+  groups:[['21 ans et +',0],['19-20 ans',1],['17-18 ans',2],['16 ans et -',3]],
+  lab:{c100:'100 m',mid:'1000 m (filles) / 1500 m (garçons)',poi:'Lancer de poids (4 kg filles / 5 kg garçons)'},
+  midF:'1000 m',midM:'1500 m',poiF:'Poids (4 kg)',poiM:'Poids (5 kg)',tot:60,
+  sub:'3 épreuves : course, saut ou lancer, gymnastique · total /60'},
+ BAC:{code:'BAC',name:'BAC',type:'bac',bar:BARBAC,shift:{'16':3,'17':2,'18':2,'19':1,'20':1,'21':0},
+  ages:AGES_BAC,defAge:'18',
+  groups:[['21 ans et +',0],['19-20 ans',1],['17-18 ans',2],['16 ans et -',3]],
+  lab:{c100:'100 m',mid:'1000 m (filles) / 1500 m (garçons)',poi:'Lancer de poids (4 kg filles / 5 kg garçons)'},
+  midF:'1000 m',midM:'1500 m',poiF:'Poids (4 kg)',poiM:'Poids (5 kg)',tot:80,
+  sub:'4 épreuves : course, saut, lancer, gymnastique · total /80'}
+};
+var ORDER=['BEPC','CAP','BEP','BAC'];
+var cur=null,X=EXAMS.BEPC;
+var LOWER={c100:true,mid:true};
+
+/* ================= MOTEUR ================= */
+function num(v){
+ if(v===null||v===undefined)return null;
+ var s=String(v).trim();if(!s)return null;
+ s=s.replace(',','.').replace(/["\u201D\u2033\u2019'`]+/g,'.').replace(/\.+$/,'');
+ var x=parseFloat(s);return isNaN(x)?null:x;
+}
+function round2(x){return Math.round(x*100+1e-9)/100;}
+function noteFor(sexe,k,perf,age){
+ if(perf===null||perf===undefined||isNaN(perf)||perf<=0)return null;
+ var sh=X.shift[age];if(sh===undefined)return null;
+ var t=X.bar[sexe][k],low=!!LOWER[k],i=t.length;
+ for(var j=0;j<t.length;j++){if(low?perf<=t[j]+1e-9:perf>=t[j]-1e-9){i=j;break;}}
+ var n=20-i+sh;
+ return Math.max(1,Math.min(20,n));
+}
+function bestVal(b){
+ var v=[b.e1,b.e2,b.e3].map(num).filter(function(x){return x!==null;});
+ var m=v.length?Math.max.apply(null,v):null,d=num(b.best);
+ return d!==null?d:m;
+}
+function perfOf(c,k){var v=bestVal(c.d[k]);if(k==='hau'&&v!==null&&v>=10)v=v/100;return v;}
+function courseSec(c){
+ if(c.sel.course==='c100')return num(c.d.c100.v);
+ var m=num(c.d.mid.min),s=num(c.d.mid.sec);
+ if(m===null&&s===null)return null;
+ return (m||0)*60+(s||0);
+}
+var GC=[['Pertinence',2],['Utilisation correcte des outils',10],['Cohérence',6],['Perfectionnement',2]];
+var CRIT3={saut:[['Élan',6],['Impulsion / Bonds',12],['Réception',2]],poi:[['Placement du poids',4],['Élan',6],['Finale',8],['Rattrapage',2]]};
+function gymNote(g,mode){
+ var dn=function(){var x=num(g.note);return x===null?null:Math.max(0,Math.min(20,x));};
+ var cr=function(){
+  var v=[g.c1,g.c2,g.c3,g.c4].map(function(q,i){var x=num(q);return x===null?null:Math.max(0,Math.min(GC[i][1],x));});
+  if(v.every(function(x){return x===null;}))return null;
+  return v.reduce(function(a,b){return a+(b||0);},0);
+ };
+ if(mode==='crit'){var a=cr();return a!==null?a:dn();}
+ var b=dn();return b!==null?b:cr();
+}
+/* arrondis (livret p. 18) */
+function arrDemi(v){var h=Math.round(v*100+1e-9),e=Math.floor(h/100),r=h-e*100;if(r===0)return e;if(r<=50)return e+0.5;return e+1;}
+function arrInt(v){var h=Math.round(v*100+1e-9),e=Math.floor(h/100),r=h-e*100;return r===0?e:e+1;}
+function calcBac(c,gm){
+ var sx=c.sexe,ag=c.age,r={};
+ r.cSec=courseSec(c);
+ r.course=noteFor(sx,c.sel.course,r.cSec,ag);
+ r.sautBest=perfOf(c,c.sel.saut);
+ r.saut=noteFor(sx,c.sel.saut,r.sautBest,ag);
+ r.lancerBest=perfOf(c,'poi');
+ r.lancer=noteFor(sx,'poi',r.lancerBest,ag);
+ r.gym=gymNote(c.d.gym,gm);
+ var a=[r.course,r.saut,r.lancer];
+ r.athN=a.filter(function(x){return x!==null;}).length;
+ r.ath=r.athN===3?(a[0]+a[1]+a[2])/3:null;
+ r.cA=c.athOpt==='1'?3:1;r.cG=4-r.cA;
+ r.attA=r.ath===null?null:r.ath*r.cA;
+ r.attG=r.gym===null?null:r.gym*r.cG;
+ if(r.attA!==null&&r.attG!==null){r.total=r.attA+r.attG;r.brut=r.total/4;r.def=arrInt(r.brut);r.pond=r.def*2;}
+ else{r.total=null;r.brut=null;r.def=null;r.pond=null;}
+ return r;
+}
+function calcThree(c,gm){
+ var sx=c.sexe,ag=c.age,r={},fk=c.sel.saut;
+ r.fk=fk;
+ r.cSec=courseSec(c);
+ r.course=noteFor(sx,c.sel.course,r.cSec,ag);
+ r.sautBest=perfOf(c,fk);
+ r.perfNote=noteFor(sx,fk,r.sautBest,ag);
+ var pv=num(c.d[fk].proc);if(pv!==null)pv=Math.max(0,Math.min(20,pv));
+ r.proc=pv;
+ r.saut=(r.perfNote!==null&&pv!==null)?round2((r.perfNote+pv)/2):null;
+ r.gym=gymNote(c.d.gym,gm);
+ if(r.course!==null&&r.saut!==null&&r.gym!==null){
+  r.total=round2(r.course+r.saut+r.gym);r.brut=round2(r.total/3);r.def=arrDemi(r.brut);r.pond=r.def*2;
+ }else{r.total=null;r.brut=null;r.def=null;r.pond=null;}
+ return r;
+}
+function calc(c,gm){return X.type==='bac'?calcBac(c,gm):calcThree(c,gm);}
+function fmt(x){if(x===null||x===undefined)return '—';return String(Math.round(x*100)/100).replace('.',',');}
+function fm(x){if(x===null||x===undefined)return '';return x.toFixed(2).replace('.',',');}
+
+/* ================= ÉTAT ================= */
+var KEY='eps_examens_blancs_v1';
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+function jd(){return {best:'',e1:'',e2:'',e3:'',proc:'',pc:[['','','',''],['','','',''],['','','','']]};}
+function newC(sexe){
+ return {id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nom:'',pren:'',sexe:sexe,age:X.defAge,naiss:'',lieu:'',serie:'',npv:'',athOpt:'1',
+  sel:{course:'c100',saut:'lon'},
+  d:{c100:{v:''},mid:{min:'',sec:''},lon:jd(),tri:jd(),hau:jd(),poi:jd(),gym:{note:'',c1:'',c2:'',c3:'',c4:''}}};
+}
+function blank(){
+ return {settings:{session:'2027',region:'',province:'',centre:'',etab:''},modes:{lon:'essais',tri:'essais',hau:'essais',poi:'essais',gym:'direct'},ex:{BEPC:{cands:[]},CAP:{cands:[]},BEP:{cands:[]},BAC:{cands:[]}}};
+}
+function load(){
+ try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ex){var b=blank();ORDER.forEach(function(k){if(!s.ex[k])s.ex[k]={cands:[]};});if(!s.settings)s.settings=b.settings;if(!s.modes)s.modes=b.modes;return s;}}catch(e){}
+ var n=blank();
+ try{var o=JSON.parse(localStorage.getItem('eps_bac_blanc_v2'));if(o&&o.cands){n.ex.BAC.cands=o.cands;if(o.settings)n.settings=o.settings;if(o.modes)n.modes=o.modes;}}catch(e){}
+ return n;
+}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function C(){return S.ex[cur].cands;}
+function byId(id){return C().filter(function(c){return c.id===id;})[0];}
+function opt(list,sel){return list.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===sel?' selected':'')+'>'+o[1]+'</option>';}).join('');}
+function ageLab(a){return (X.ages.filter(function(x){return x[0]===a;})[0]||['',a])[1];}
+function nameOf(c,i){var n=((c.nom||'')+' '+(c.pren||'')).trim();return n||('Candidat '+(i+1));}
+function gmode(){return S.modes.gym==='crit'?'crit':'direct';}
+function ATS(){return [
+ {k:'c100',l:X.lab.c100,fam:'course',t:'time'},
+ {k:'mid',l:X.lab.mid,fam:'course',t:'mid'},
+ {k:'lon',l:'Longueur',fam:'saut',t:'jump'},
+ {k:'tri',l:'Triple saut',fam:'saut',t:'jump'},
+ {k:'hau',l:'Hauteur',fam:'saut',t:'jump'},
+ {k:'poi',l:X.lab.poi,fam:X.type==='bac'?'lancer':'saut',t:'jump'},
+ {k:'gym',l:'Gymnastique au sol',fam:'gym',t:'gym'}];}
+function atDef(k){return ATS().filter(function(a){return a.k===k;})[0];}
+
+/* ================= NAVIGATION ================= */
+var screen='home',curAt=null,flt='all';
+function show(s){['home','cand','atel','res'].forEach(function(x){$('s_'+x).style.display=x===s?'block':'none';});}
+function goHome(){
+ cur=null;screen='home';curAt=null;
+ $('navb').style.display='none';$('homeBtn').style.display='none';
+ $('ht').textContent='Examens blancs · EPS';$('hp').textContent='Choisis l\u2019examen';
+ show('home');renderHome();window.scrollTo(0,0);
+}
+function renderHome(){
+ var h='<div class="small" style="margin:2px 2px 10px">Choisis l\u2019examen : chaque examen a sa propre liste de candidats, ses barèmes et sa fiche.</div>';
+ ORDER.forEach(function(k){var e=EXAMS[k],n=S.ex[k].cands.length;
+  h+='<button class="tile" onclick="openExam(\''+k+'\')"><b>'+e.name+'</b><span class="s">'+e.sub+'</span><span class="tag n">'+n+' candidat'+(n>1?'s':'')+'</span></button>';});
+ $('s_home').innerHTML=h;
+}
+function openExam(k){
+ cur=k;X=EXAMS[k];curAt=null;flt='all';
+ $('ht').textContent='Examen blanc '+X.name+' · EPS';
+ $('hp').textContent='Fiches d\u2019épreuves physiques et sportives · filles et garçons';
+ $('navb').style.display='flex';$('homeBtn').style.display='block';
+ go('cand');
+}
+function go(s){
+ screen=s;curAt=null;
+ show(s);
+ ['cand','atel','res'].forEach(function(x,i){$('n'+(i+1)).className=x===s?'on':'';});
+ if(s==='cand')renderCand();if(s==='atel')renderAtel();if(s==='res')renderRes();
+ window.scrollTo(0,0);
+}
+
+/* ================= CANDIDATS ================= */
+function renderCand(){
+ var st=S.settings,bac=X.type==='bac';
+ var h='<details class="card"><summary><b>Informations de l\'examen</b> (Région, centre, établissement…)</summary><div class="grid" style="margin-top:8px">'+
+ '<label>Session<input value="'+esc(st.session)+'" oninput="setSet(\'session\',this.value)"></label>'+
+ '<label>Région<input value="'+esc(st.region)+'" oninput="setSet(\'region\',this.value)"></label>'+
+ '<label>Province<input value="'+esc(st.province)+'" oninput="setSet(\'province\',this.value)"></label>'+
+ '<label>Centre d\'examen<input value="'+esc(st.centre)+'" oninput="setSet(\'centre\',this.value)"></label>'+
+ '</div><label style="margin-top:8px">Établissement (ou mention candidat libre)<input value="'+esc(st.etab)+'" oninput="setSet(\'etab\',this.value)"></label></details>';
+ h+='<div class="bar"><button class="btn y" onclick="addC(\'F\')">+ Fille</button><button class="btn y" onclick="addC(\'M\')">+ Garçon</button><button class="btn g" onclick="addMany()">+ Plusieurs</button></div>';
+ if(!C().length)h+='<div class="card small">Ajoute les candidats dans l\'ordre que tu veux (fille ou garçon). Ensuite, va dans « Ateliers » pour saisir les performances épreuve par épreuve.</div>';
+ C().forEach(function(c,i){
+  h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>N° '+(i+1)+'</b><span><span class="tag '+(c.sexe==='F'?'tagF':'')+'">'+(c.sexe==='F'?'Fille':'Garçon')+'</span> <button class="btn r" style="padding:4px 9px" onclick="delC(\''+c.id+'\')">✕</button></span></div>'+
+  '<div class="grid"><label>Nom<input value="'+esc(c.nom)+'" oninput="setC(\''+c.id+'\',\'nom\',this.value)"></label>'+
+  '<label>Prénom(s)<input value="'+esc(c.pren)+'" oninput="setC(\''+c.id+'\',\'pren\',this.value)"></label>'+
+  '<label>Sexe<select onchange="setC(\''+c.id+'\',\'sexe\',this.value);renderCand()">'+opt([['F','Fille'],['M','Garçon']],c.sexe)+'</select></label>'+
+  '<label>Âge<select onchange="setC(\''+c.id+'\',\'age\',this.value)">'+opt(X.ages,c.age)+'</select></label></div>'+
+  (bac?'<label style="margin-top:8px">L\'athlétisme est l\'option…<select onchange="setC(\''+c.id+'\',\'athOpt\',this.value)">'+opt([['1','Option 1 (coef. 3) · gym = option 2'],['2','Option 2 (coef. 1) · gym = option 1 (coef. 3)']],c.athOpt)+'</select></label>':'')+
+  '<details style="margin-top:8px"><summary class="small">Plus de détails pour la fiche</summary><div class="grid" style="margin-top:6px">'+
+  '<label>Date de naissance<input placeholder="jj/mm/aaaa" value="'+esc(c.naiss)+'" oninput="setC(\''+c.id+'\',\'naiss\',this.value)"></label>'+
+  '<label>Lieu de naissance<input value="'+esc(c.lieu)+'" oninput="setC(\''+c.id+'\',\'lieu\',this.value)"></label>'+
+  '<label>Série/Option<input value="'+esc(c.serie)+'" oninput="setC(\''+c.id+'\',\'serie\',this.value)"></label>'+
+  '<label>N° PV<input value="'+esc(c.npv)+'" oninput="setC(\''+c.id+'\',\'npv\',this.value)"></label></div></details></div>';
+ });
+ $('s_cand').innerHTML=h;
+}
+function setSet(k,v){S.settings[k]=v;save();}
+function setC(id,k,v){var c=byId(id);if(!c)return;c[k]=v;save();}
+function addC(sx){C().push(newC(sx));save();renderCand();window.scrollTo(0,document.body.scrollHeight);}
+function addMany(){
+ var f=parseInt(prompt('Combien de filles ?','0'),10)||0,g=parseInt(prompt('Combien de garçons ?','0'),10)||0;
+ for(var i=0;i<f;i++)C().push(newC('F'));
+ for(var j=0;j<g;j++)C().push(newC('M'));
+ save();renderCand();
+}
+function delC(id){if(!confirm('Supprimer ce candidat et toutes ses performances ?'))return;S.ex[cur].cands=C().filter(function(c){return c.id!==id;});save();renderCand();}
+
+/* ================= ATELIERS ================= */
+function hasData(c,k){
+ var d=c.d[k];
+ if(k==='c100')return num(d.v)!==null;
+ if(k==='mid')return num(d.min)!==null||num(d.sec)!==null;
+ if(k==='gym')return gymNote(d,gmode())!==null;
+ return bestVal(d)!==null;
+}
+function renderAtel(){
+ if(curAt){renderAtelier(curAt);return;}
+ var h='<div class="small" style="margin-bottom:8px">Choisis l\'épreuve en cours : tous les candidats apparaissent, tu saisis à tour de rôle et la note sort tout de suite.</div>';
+ if(!C().length)h+='<div class="card small">Ajoute d\'abord des candidats dans l\'onglet « Candidats ».</div>';
+ ATS().forEach(function(a){
+  var n=C().filter(function(c){return hasData(c,a.k);}).length;
+  h+='<button class="btn g atl" onclick="openAt(\''+a.k+'\')"><span>'+a.l+'</span><span class="tag">'+n+' / '+C().length+'</span></button>';
+ });
+ $('s_atel').innerHTML=h;
+}
+function openAt(k){curAt=k;renderAtelier(k);window.scrollTo(0,0);}
+function setFlt(f){flt=f;renderAtelier(curAt);}
+function setMode(k,m){S.modes[k]=m;save();renderAtelier(curAt);}
+function renderAtelier(k){
+ var a=atDef(k),mode=S.modes[k];
+ var h='<div class="bar"><button class="btn g" onclick="curAt=null;renderAtel()">← Ateliers</button>'+(a.t!=='gym'?'<button class="btn g" onclick="showBareme(\''+k+'\')">Voir le barème</button>':'')+'</div><div class="card"><h3>'+a.l+'</h3>';
+ h+='<div class="chips">'+[['all','Tous'],['F','Filles'],['M','Garçons']].map(function(x){return '<button class="chip '+(flt===x[0]?'on':'')+'" onclick="setFlt(\''+x[0]+'\')">'+x[1]+'</button>';}).join('')+'</div>';
+ if(a.t==='jump')h+='<label>Mode de saisie<select onchange="setMode(\''+k+'\',this.value)">'+opt([['essais','Les 3 essais (la meilleure performance sort seule)'],['direct','Meilleure performance directement']],mode)+'</select></label>';
+ if(a.t==='gym')h+='<label>Mode de saisie<select onchange="setMode(\'gym\',this.value)">'+opt([['direct','Note /20 directement'],['crit','Les 4 critères (total automatique)']],mode)+'</select></label>';
+ if(a.t==='time')h+='<div class="small">Temps en secondes (ex : 12.4 ou 12,4)</div>';
+ if(a.t==='mid')h+='<div class="small">Temps en minutes et secondes (ex : 4 min 20 s)</div>';
+ if(a.t==='jump')h+='<div class="small">Performances en mètres (ex : 4,35)'+(k==='hau'?' ou en cm (ex : 145)':'')+'</div>';
+ if(a.t==='jump'&&X.type==='three')h+='<div class="small">Pour le '+X.name+', la note de l\u2019épreuve est la moyenne de la note du processus et de la note de performance.</div>';
+ h+='</div>';
+ var any=false;
+ C().forEach(function(c,i){
+  if(flt!=='all'&&c.sexe!==flt)return;any=true;
+  h+='<div class="card"><div><b>'+(i+1)+'. '+esc(nameOf(c,i))+'</b> <span class="tag '+(c.sexe==='F'?'tagF':'')+'">'+(c.sexe==='F'?'F':'G')+' · '+ageLab(c.age)+'</span></div><div style="margin-top:6px">'+inputsHTML(c,a,mode)+'</div><div class="rr" id="rr-'+c.id+'"></div></div>';
+ });
+ if(!any)h+='<div class="card small">Aucun candidat à afficher.</div>';
+ $('s_atel').innerHTML=h;
+ C().forEach(function(c){if($('rr-'+c.id))updRow(c.id);});
+}
+function procHTML(c,k){
+ var id=c.id,d=c.d[k],cr=CRIT3[k==='poi'?'poi':'saut'];
+ return '<label style="margin-top:8px">Note du processus /20<input id="pr-'+id+'" inputmode="decimal" value="'+esc(d.proc)+'" oninput="setProc(\''+id+'\',\''+k+'\',this.value)"></label>'+
+  '<details style="margin-top:6px"><summary class="small">Détail du processus (critères par essai)</summary>'+
+  '<div class="pc"><span></span><b>Essai 1</b><b>Essai 2</b><b>Essai 3</b></div>'+
+  cr.map(function(q,ci){return '<div class="pc"><span>'+q[0]+' /'+q[1]+'</span>'+[0,1,2].map(function(e){return '<input inputmode="decimal" placeholder="/'+q[1]+'" value="'+esc(d.pc[e][ci])+'" oninput="setPc(\''+id+'\',\''+k+'\','+e+','+ci+','+q[1]+',this)">';}).join('')+'</div>';}).join('')+
+  '<div class="small" style="margin-top:4px">Le processus est la moyenne des notes /20 des essais saisis.</div></details>';
+}
+function inputsHTML(c,a,mode){
+ var id=c.id,k=a.k,d=c.d[k];
+ if(a.t==='time')return '<input inputmode="decimal" placeholder="secondes" value="'+esc(d.v)+'" oninput="setD(\''+id+'\',\''+k+'\',\'v\',this.value)">';
+ if(a.t==='mid')return '<div class="grid"><label>min<input inputmode="numeric" value="'+esc(d.min)+'" oninput="setD(\''+id+'\',\'mid\',\'min\',this.value)"></label><label>sec<input inputmode="decimal" value="'+esc(d.sec)+'" oninput="setD(\''+id+'\',\'mid\',\'sec\',this.value)"></label></div>';
+ if(a.t==='jump'){
+  var p=(mode==='direct')?'<label>Meilleure performance<input inputmode="decimal" value="'+esc(d.best)+'" oninput="setD(\''+id+'\',\''+k+'\',\'best\',this.value)"></label>':
+   '<div class="grid3">'+[1,2,3].map(function(n){return '<label>'+(n===1?'1er':n+'ème')+' essai<input inputmode="decimal" value="'+esc(d['e'+n])+'" oninput="setD(\''+id+'\',\''+k+'\',\'e'+n+'\',this.value)"></label>';}).join('')+'</div>';
+  return p+(X.type==='three'?procHTML(c,k):'');
+ }
+ if(mode==='crit')return '<div class="grid4">'+GC.map(function(g,n){return '<label>'+g[0].split(' ')[0]+' /'+g[1]+'<input inputmode="decimal" value="'+esc(d['c'+(n+1)])+'" oninput="setD(\''+id+'\',\'gym\',\'c'+(n+1)+'\',this.value)"></label>';}).join('')+'</div>';
+ return '<label>Note de gymnastique /20<input inputmode="decimal" value="'+esc(d.note)+'" oninput="setD(\''+id+'\',\'gym\',\'note\',this.value)"></label>';
+}
+function setD(id,k,f,v){
+ var c=byId(id);if(!c)return;
+ c.d[k][f]=v;
+ var a=atDef(k);
+ if((a.fam==='course'||a.fam==='saut')&&hasData(c,k))c.sel[a.fam]=k;
+ save();updRow(id);
+}
+function setProc(id,k,v){var c=byId(id);if(!c)return;c.d[k].proc=v;save();updRow(id);}
+function setPc(id,k,e,ci,mx,el){
+ var c=byId(id);if(!c)return;
+ var x=num(el.value);if(x!==null&&x>mx){el.value=mx;}
+ var d=c.d[k];d.pc[e][ci]=el.value;
+ var n=CRIT3[k==='poi'?'poi':'saut'].length,sum=0,cnt=0;
+ d.pc.forEach(function(row){var any=false,s=0;for(var i=0;i<n;i++){var v=num(row[i]);if(v!==null){any=true;s+=v;}}if(any){cnt++;sum+=s;}});
+ d.proc=cnt?String(round2(sum/cnt)).replace('.',','):'';
+ var pi=$('pr-'+id);if(pi)pi.value=d.proc;
+ save();updRow(id);
+}
+function retain(id,k){var c=byId(id);c.sel[atDef(k).fam]=k;save();updRow(id);}
+function updRow(id){
+ var c=byId(id),el=$('rr-'+id);if(!c||!el||!curAt)return;
+ var k=curAt,a=atDef(k),t='';
+ if(a.t==='gym'){var g=gymNote(c.d.gym,gmode());t=g===null?'—':'Note : <b>'+fmt(g)+'/20</b>';}
+ else{
+  var best,note;
+  if(k==='c100'){best=num(c.d.c100.v);t=best===null?'—':fmt(best)+' s';}
+  else if(k==='mid'){best=courseSec(Object.assign({},c,{sel:{course:'mid'}}));t=best===null?'—':Math.floor(best/60)+'\u2019'+('0'+Math.round(best%60)).slice(-2)+'"';}
+  else{best=perfOf(c,k);t=best===null?'—':'Meilleure : <b>'+fm(best)+' m</b>';}
+  note=noteFor(c.sexe,k,best,c.age);
+  if(best!==null){
+   if(a.t==='jump'&&X.type==='three'){
+    t+=' → Note perf. : <b>'+note+'/20</b>';
+    var pv=num(c.d[k].proc);
+    if(pv!==null){pv=Math.max(0,Math.min(20,pv));t+='<br>Processus : <b>'+fmt(pv)+'/20</b> → Note épreuve : <b>'+fmt(round2((note+pv)/2))+'/20</b>';}
+    else t+='<br><span class="warn">Saisis la note du processus.</span>';
+   }else t+=' → Note : <b>'+note+'/20</b>';
+  }
+  if(a.fam!=='lancer'&&hasData(c,k)&&c.sel[a.fam]!==k)t+='<br><span class="warn">⚠ Non retenu : une autre épreuve de cette famille est retenue. <a href="#" onclick="retain(\''+id+'\',\''+k+'\');return false">Retenir celle-ci</a></span>';
+ }
+ el.innerHTML=t;
+}
+function showBareme(k){
+ var a=atDef(k);
+ var f=function(x){if(k==='c100')return x.toFixed(1).replace('.','"');if(k==='mid')return Math.floor(x/60)+'\u2019'+('0'+(x%60)).slice(-2)+'"';return x.toFixed(2).replace('.',',');};
+ var h='<h3>Barème '+X.name+' : '+a.l+'</h3><div class="small">Vérifie avec le livret. Moins que la dernière ligne = 1 point.</div><div class="sc"><table class="tb"><tr><th>Filles</th><th>Garçons</th>'+X.groups.map(function(g){return '<th>'+g[0]+'</th>';}).join('')+'</tr>';
+ for(var i=0;i<23;i++){
+  var n=function(s){return Math.max(1,Math.min(20,20-i+s));};
+  h+='<tr><td>'+f(X.bar.F[k][i])+'</td><td>'+f(X.bar.M[k][i])+'</td>'+X.groups.map(function(g){return '<td>'+n(g[1])+'</td>';}).join('')+'</tr>';
+ }
+ h+='</table></div><div class="bar" style="margin-top:8px"><button class="btn g" onclick="closeM()">Fermer</button></div>';
+ openM(h);
+}
+function openM(h){$('mbox').innerHTML=h;$('modal').style.display='block';}
+function closeM(){$('modal').style.display='none';}
+
+/* ================= RÉSULTATS ================= */
+function selLab(c,fam){
+ if(fam==='course')return c.sel.course==='c100'?X.lab.c100:(c.sexe==='F'?X.midF:X.midM);
+ var k=c.sel.saut;if(k==='poi')return c.sexe==='F'?X.poiF:X.poiM;
+ return {lon:'Longueur',tri:'Triple saut',hau:'Hauteur'}[k];
+}
+function renderRes(){
+ var bac=X.type==='bac';
+ var h='<div class="bar"><button class="btn y" onclick="expAll(\'doc\')">Toutes les fiches (Word)</button><button class="btn y" onclick="expAll(\'pdf\')">Toutes les fiches (PDF)</button></div><div class="bar"><button class="btn g" onclick="expRecap(\'doc\')">Récapitulatif (Word)</button><button class="btn g" onclick="expRecap(\'pdf\')">Récapitulatif (PDF)</button></div>';
+ if(!C().length)h+='<div class="card small">Aucun candidat.</div>';
+ else{
+  h+='<div class="card sc"><table class="tb"><tr><th>N°</th><th>Candidat</th><th>Course</th><th>'+(bac?'Saut':'Saut / lancer')+'</th>'+(bac?'<th>Lancer</th>':'')+'<th>Gym</th><th>Total /'+X.tot+'</th><th>Déf. /20</th><th>Pond. /40</th><th></th></tr>';
+  C().forEach(function(c,i){
+   var r=calc(c,gmode());
+   h+='<tr><td>'+(i+1)+'</td><td style="text-align:left">'+esc(nameOf(c,i))+'<br><span class="tag '+(c.sexe==='F'?'tagF':'')+'">'+(c.sexe==='F'?'F':'G')+' · '+ageLab(c.age)+'</span></td>'+
+   '<td>'+fmt(r.course)+'</td><td>'+fmt(r.saut)+'</td>'+(bac?'<td>'+fmt(r.lancer)+'</td>':'')+'<td>'+fmt(r.gym)+'</td><td>'+fmt(r.total)+'</td><td><b>'+fmt(r.def)+'</b></td><td><b>'+fmt(r.pond)+'</b></td>'+
+   '<td><button class="btn b" style="padding:5px 9px" onclick="preview(\''+c.id+'\')">Fiche</button></td></tr>';
+  });
+  h+='</table></div><div class="small">'+(bac?'Le total, la note définitive et la note pondérée s\'affichent quand les 3 épreuves d\'athlétisme et la gym sont saisies.':'Le total, la note définitive et la note pondérée s\'affichent quand la course, le saut ou lancer (performance et processus) et la gym sont saisis.')+' Arrondi de la note définitive : '+(bac?'au point entier supérieur':'au demi-point ou au point supérieur')+' (livret p. 18).</div>';
+ }
+ $('s_res').innerHTML=h;
+}
+function preview(id){
+ var c=byId(id);
+ openM('<div class="bar"><button class="btn y" onclick="expOne(\''+id+'\',\'doc\')">Word</button><button class="btn y" onclick="expOne(\''+id+'\',\'pdf\')">PDF</button><button class="btn g" onclick="closeM()">Fermer</button></div><div class="sc">'+ficheHTML(c)+'</div>');
+}
+
+/* ================= FICHES ================= */
+function courseDisp(c,r){
+ if(r.cSec===null)return '';
+ if(c.sel.course==='c100')return fmt(r.cSec)+' s';
+ return Math.floor(r.cSec/60)+'\u2019'+('0'+Math.round(r.cSec%60)).slice(-2)+'"';
+}
+function ficheHTML(c){return X.type==='bac'?ficheBac(c):ficheThree(c);}
+function ficheBac(c){
+ var r=calc(c,gmode()),F=c.sexe==='F',s=S.settings,ck=function(on){return on?'&#9746;':'&#9744;';};
+ var optA=c.athOpt,optG=optA==='1'?'2':'1';
+ var midL=F?'1000 m':'1500 m',poidsL=F?'Poids (4 kg)':'Poids (5 kg)';
+ var ageT=c.age==='16'?'16 et -':(c.age==='21'?'21 et +':c.age);
+ var cm=c.sel.course==='mid';
+ var dots=function(v,w){return '<b>'+(v?esc(v):'&nbsp;'.repeat(w||20))+'</b>';};
+ var jrow=function(lab,key,noteCell){
+  var on=c.sel.saut===key,b=c.d[key],ess=on&&(num(b.e1)!==null||num(b.e2)!==null||num(b.e3)!==null);
+  return '<tr><td>'+ck(on)+' '+lab+'</td><td class="c">'+(ess?esc(b.e1):'')+'</td><td class="c">'+(ess?esc(b.e2):'')+'</td><td class="c">'+(ess?esc(b.e3):'')+'</td><td class="c">'+(on&&r.sautBest!==null?fm(r.sautBest):'')+'</td>'+(noteCell||'')+'</tr>';
+ };
+ var pb=c.d.poi,pess=num(pb.e1)!==null||num(pb.e2)!==null||num(pb.e3)!==null;
+ var h='<div class="pg"><table class="nb" width="100%" cellspacing="0" cellpadding="2" style="border:none"><tr><td style="border:none;width:75%;vertical-align:top">'+
+ '<table border="1" cellspacing="0" cellpadding="4" width="100%"><tr><td><b>FICHE D\u2019ÉPREUVES PHYSIQUES ET SPORTIVES DU BACCALAURÉAT</b></td><td class="c"><b>'+(F?'FILLES':'GARÇONS')+'</b><br>session '+esc(s.session)+'</td></tr></table>'+
+ '<div style="line-height:1.7;font-size:11px;margin-top:4px">Région : '+dots(s.region,18)+' &nbsp; Province : '+dots(s.province,14)+'<br>Centre d\u2019examen : '+dots(s.centre,30)+'<br>Série/Option : '+dots(c.serie,14)+' &nbsp; N°PV : '+dots(c.npv,8)+'<br>Établissement (ou mention candidat libre) : '+dots(s.etab,24)+'<br>Nom : '+dots(c.nom,36)+'<br>Prénom(s) : '+dots(c.pren,34)+'<br>Date de naissance : '+dots(c.naiss,10)+' &nbsp; Lieu de naissance : '+dots(c.lieu,14)+' &nbsp; Âge<sup>1</sup> : '+dots(ageT,4)+' ans</div></td>'+
+ '<td style="border:none;vertical-align:top;text-align:center"><div style="border:1px solid #333;height:95px;width:100px;margin:0 auto;padding-top:28px;font-size:10px">COLLER ICI<br>UNE PHOTO<br>RÉCENTE</div></td></tr></table>'+
+ '<table border="1" cellspacing="0" cellpadding="4" width="100%" style="margin-top:6px"><tr><td class="c" width="45%"><b>CERTIFICAT D\u2019ASSIDUITÉ ET D\u2019APPLICATION</b></td><td class="c" colspan="2"><b>CADRE RÉSERVÉ AU MÉDECIN DES SERVICES MÉDICO-SCOLAIRES</b></td></tr>'+
+ '<tr><td rowspan="3" style="vertical-align:top;font-size:10px">Je soussigné……………………………………<br>Certifie que l\u2019élève ci-dessus nommée a subi avec assiduité et application les cours d\u2019EPS dispensés dans mon établissement.<br><br>A …………………, le …………………… 20……<br><br><span style="margin-left:60px">Signature et cachet du<br><span style="margin-left:60px">Chef d\u2019établissement</span></span><br><br></td><td colspan="2">APTE &#9744; &nbsp;&nbsp; INAPTE &#9744;</td></tr>'+
+ '<tr><td class="c"><b>Motif de la dispense</b><br>……………………………………<br>……………………………………<br>……………………………………</td><td class="c"><u><b>Nom et Prénom(s)</b></u><br><br>Signature et cachet</td></tr><tr><td colspan="2">&nbsp;</td></tr></table>'+
+ '<table border="1" cellspacing="0" cellpadding="3" width="100%" style="margin-top:6px"><tr><th rowspan="2">Options (A)</th><th colspan="6">Performances</th><th colspan="3">Résultats</th></tr>'+
+ '<tr><th>Familles</th><th>Épreuves</th><th colspan="4">Essai / Performances</th><th>Note /20</th><th>Coefficient (B)</th><th>Note attribuée</th></tr>'+
+ '<tr><td rowspan="7" class="c"><b style="font-size:16px">'+optA+'</b></td><td rowspan="2" class="c">Courses</td><td>'+ck(!cm)+' 100 m</td><td colspan="4" class="c">'+(!cm?courseDisp(c,r):'')+'</td><td rowspan="2" class="c"><b>'+(r.course===null?'':r.course)+'</b> /20</td><td rowspan="7" class="c"><b>'+r.cA+'</b></td><td rowspan="7" class="c"><b>'+(r.attA===null?'':fmt(r.attA))+'</b></td></tr>'+
+ '<tr><td>'+ck(cm)+' '+midL+'</td><td colspan="4" class="c">'+(cm?courseDisp(c,r):'')+'</td></tr>'+
+ '<tr><td rowspan="4" class="c">Saut</td><td>Épreuves / rubriques</td><td class="c">1<sup>er</sup> Essai</td><td class="c">2<sup>ème</sup> Essai</td><td class="c">3<sup>ème</sup> Essai</td><td class="c">M. Perf.</td><td rowspan="4" class="c"><b>'+(r.saut===null?'':r.saut)+'</b> /20</td></tr>'+
+ jrow('Longueur','lon')+jrow('Triple saut','tri')+jrow('Hauteur','hau')+
+ '<tr><td class="c">Lancer</td><td>'+poidsL+'</td><td class="c">'+(pess?esc(pb.e1):'')+'</td><td class="c">'+(pess?esc(pb.e2):'')+'</td><td class="c">'+(pess?esc(pb.e3):'')+'</td><td class="c">'+fm(r.lancerBest)+'</td><td class="c"><b>'+(r.lancer===null?'':r.lancer)+'</b> /20</td></tr>'+
+ '<tr><td rowspan="5" class="c"><b style="font-size:16px">'+optG+'</b></td><td rowspan="5" class="c">Gym.<br>Au sol</td><td colspan="4"><b>Critères</b></td><td class="c">Points</td><td rowspan="5" class="c"><b>'+fmt(r.gym)+'</b> /20</td><td rowspan="5" class="c"><b>'+r.cG+'</b></td><td rowspan="5" class="c"><b>'+(r.attG===null?'':fmt(r.attG))+'</b></td></tr>'+
+ GC.map(function(g,i){var v=gmode()==='crit'?num(c.d.gym['c'+(i+1)]):null;return '<tr><td colspan="4">'+g[0]+'</td><td class="c">'+(v===null?'':fmt(Math.min(v,g[1])))+' /'+g[1]+'</td></tr>';}).join('')+
+ '<tr><td colspan="7" rowspan="3" style="font-size:9px;vertical-align:top"><i>(A) Marquer du chiffre 1 pour l\u2019option première et du chiffre 2 l\u2019option seconde<br>(B) la note/20 de l\u2019option 1 est affectée du coefficient 3, et la note /20 de l\u2019option 2 est affectée du coefficient 1</i></td><td colspan="3">Total sur 80 : <b>'+fmt(r.total)+'</b></td></tr>'+
+ '<tr><td colspan="3">Note définitive sur 20 : <b>'+fmt(r.def)+'</b>'+(r.brut!==null&&r.brut!==r.def?' <span style="font-size:8px">(moyenne '+fmt(r.brut)+' arrondie)</span>':'')+'</td></tr><tr><td colspan="3">Note pondérée sur 40 : <b>'+fmt(r.pond)+'</b></td></tr></table>'+
+ '<div style="font-size:9px;margin-top:4px"><sup>1</sup> Mentionner l\u2019âge de la candidate correspondant à l\u2019année de la session</div></div>';
+ return h;
+}
+function ficheThree(c){
+ var r=calc(c,gmode()),F=c.sexe==='F',s=S.settings,fk=c.sel.saut,isP=fk==='poi',cr=CRIT3[isP?'poi':'saut'],d=c.d[fk];
+ var td='border:1px solid #444;padding:4px 6px;',th=td+'background:#e3e3e3;font-weight:bold;';
+ var dots=function(v,w){return '<b>'+(v?esc(v):'&nbsp;'.repeat(w||20))+'</b>';};
+ var ess=[d.e1,d.e2,d.e3].map(function(x){return esc(x)||'…';}).join(' | ');
+ var h='<div class="pg" style="font-family:Arial,sans-serif;font-size:12px">'+
+ '<table border="1" cellspacing="0" cellpadding="4" width="100%" style="border-collapse:collapse"><tr><td><b>FICHE D\u2019ÉPREUVES PHYSIQUES ET SPORTIVES — '+X.name+'</b></td><td style="text-align:center"><b>'+(F?'FILLES':'GARÇONS')+'</b><br>session '+esc(s.session)+'</td></tr></table>'+
+ '<div style="line-height:1.7;font-size:11px;margin:4px 0 6px">Région : '+dots(s.region,18)+' &nbsp; Province : '+dots(s.province,14)+'<br>Centre d\u2019examen : '+dots(s.centre,30)+' &nbsp; N°PV : '+dots(c.npv,8)+'<br>Établissement (ou mention candidat libre) : '+dots(s.etab,24)+'<br>Nom : '+dots(c.nom,30)+' &nbsp; Prénom(s) : '+dots(c.pren,26)+'<br>Date de naissance : '+dots(c.naiss,10)+' &nbsp; Lieu de naissance : '+dots(c.lieu,14)+' &nbsp; Âge : '+dots(ageLab(c.age),10)+'</div>'+
+ '<table style="border-collapse:collapse;width:100%">'+
+ '<tr><td style="'+th+'">Course</td><td style="'+td+'">'+selLab(c,'course')+'</td><td style="'+td+'">'+courseDisp(c,r)+'</td><td style="'+td+'width:80px;text-align:center"><b>'+fmt(r.course)+'</b> /20</td></tr>'+
+ '<tr><td style="'+th+'" rowspan="'+(3+cr.length)+'">'+(isP?'Lancer du poids':'Saut')+'</td><td style="'+td+'" colspan="3"><b>'+selLab(c,'saut')+'</b></td></tr>'+
+ '<tr><td style="'+td+'">Performances</td><td style="'+td+'" colspan="2">Essais : '+ess+' — Meilleure : <b>'+(r.sautBest!==null?fm(r.sautBest)+' m':'…')+'</b></td><td style="'+td+';text-align:center">'+fmt(r.perfNote)+' /20</td></tr>'+
+ cr.map(function(q,ci){return '<tr><td style="'+td+'">'+q[0]+' (/'+q[1]+')</td><td style="'+td+'" colspan="2">'+[0,1,2].map(function(e){return esc(d.pc[e][ci])||'…';}).join(' | ')+'</td><td style="'+td+'"></td></tr>';}).join('')+
+ '<tr><td style="'+td+'">Processus (/20)</td><td style="'+td+'">'+(r.proc!==null?fmt(r.proc):'…')+'</td><td style="'+td+'"><b>Note de l\u2019épreuve</b></td><td style="'+td+';text-align:center"><b>'+fmt(r.saut)+'</b> /20</td></tr>'+
+ '<tr><td style="'+th+'" rowspan="'+(1+GC.length)+'">Gymnastique au sol</td><td style="'+td+'" colspan="3"><b>Enchaînement gymnique imposé</b></td></tr>'+
+ GC.map(function(g,i){var v=gmode()==='crit'?num(c.d.gym['c'+(i+1)]):null;return '<tr><td style="'+td+'">'+g[0]+'</td><td style="'+td+'">'+(v===null?'…':fmt(Math.min(v,g[1])))+' /'+g[1]+'</td><td style="'+td+'"></td><td style="'+td+';text-align:center">'+(i===0?'<b>'+fmt(r.gym)+'</b> /20':'')+'</td></tr>';}).join('')+
+ '</table>'+
+ '<table style="border-collapse:collapse;width:60%;margin:10px 0 0 40%">'+
+ '<tr><td style="'+th+'">Total</td><td style="'+td+'"><b>'+fmt(r.total)+'</b> /60</td></tr>'+
+ '<tr><td style="'+th+'">Note définitive</td><td style="'+td+'"><b>'+fmt(r.def)+'</b> /20</td></tr>'+
+ '<tr><td style="'+th+'">Note pondérée</td><td style="'+td+'"><b>'+fmt(r.pond)+'</b> /40</td></tr></table>'+
+ (r.brut!==null&&r.brut!==r.def?'<p style="font-size:10px;color:#555">Moyenne '+fmt(r.brut)+' arrondie à '+fmt(r.def)+' (au demi-point ou au point supérieur) avant le coefficient.</p>':'')+
+ '</div>';
+ return h;
+}
+function recapHTML(){
+ var bac=X.type==='bac';
+ var h='<h3>Récapitulatif — Examen blanc '+X.name+' EPS · session '+esc(S.settings.session)+'</h3><table border="1" cellspacing="0" cellpadding="3" width="100%"><tr><th>N°</th><th>Nom et prénom(s)</th><th>Sexe</th><th>Âge</th><th>Course</th><th>'+(bac?'Saut':'Saut / lancer')+'</th>'+(bac?'<th>Lancer</th><th>Athlétisme /20</th>':'')+'<th>Gym /20</th>'+(bac?'<th>Option athl.</th>':'')+'<th>Total /'+X.tot+'</th><th>Note /20</th><th>Pondérée /40</th></tr>';
+ C().forEach(function(c,i){
+  var r=calc(c,gmode());
+  h+='<tr><td class="c">'+(i+1)+'</td><td>'+esc(nameOf(c,i))+'</td><td class="c">'+(c.sexe==='F'?'F':'G')+'</td><td class="c">'+ageLab(c.age)+'</td><td class="c">'+selLab(c,'course')+' : '+fmt(r.course)+'</td><td class="c">'+selLab(c,'saut')+' : '+fmt(r.saut)+'</td>'+(bac?'<td class="c">'+fmt(r.lancer)+'</td><td class="c">'+fmt(r.ath)+'</td>':'')+'<td class="c">'+fmt(r.gym)+'</td>'+(bac?'<td class="c">'+c.athOpt+'</td>':'')+'<td class="c">'+fmt(r.total)+'</td><td class="c"><b>'+fmt(r.def)+'</b></td><td class="c"><b>'+fmt(r.pond)+'</b></td></tr>';
+ });
+ return h+'</table>';
+}
+
+/* ================= EXPORT ================= */
+function docWrap(body,land){
+ return '<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Examen blanc '+X.name+' EPS</title><style>@page{size:'+(land?'A4 landscape':'A4')+';margin:8mm}body{font-family:Arial,sans-serif;font-size:10px}table{border-collapse:collapse}td,th{border:1px solid #333;padding:2px 4px;font-size:10px;vertical-align:middle}table.nb td{border:none}.c{text-align:center}.pg{page-break-after:always}</style></head><body>'+body+'</body></html>';
+}
+function outDoc(kind,body,name,land){
+ var html=docWrap(body,land);
+ if(kind==='pdf'){var w=window.open('','_blank');if(!w){alert('Autorise les fenêtres pop-up, puis recommence. Dans la fenêtre d\'impression, choisis « Enregistrer au format PDF ».');return;}w.document.write(html);w.document.close();w.focus();setTimeout(function(){w.print();},500);}
+ else{var b=new Blob(['\ufeff'+html],{type:'application/msword'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.doc';document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a);},500);}
+}
+function expOne(id,kind){var c=byId(id),i=C().indexOf(c);outDoc(kind,ficheHTML(c),'Fiche_'+X.name+'_'+(i+1)+'_'+(nameOf(c,i).replace(/[^A-Za-z0-9]+/g,'_')),false);}
+function expAll(kind){if(!C().length){alert('Aucun candidat.');return;}outDoc(kind,C().map(ficheHTML).join(''),'Fiches_EPS_'+X.name,false);}
+function expRecap(kind){if(!C().length){alert('Aucun candidat.');return;}outDoc(kind,recapHTML(),'Recapitulatif_EPS_'+X.name,true);}
+
+goHome();
+</script>
+
+<div id="lock"><div class="box">
+  <h2 id="lt"></h2>
+  <p id="lm" style="font-size:14px;color:#445;margin:0"></p>
+  <div id="cbox">
+    <input id="code" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <div class="err" id="err"></div>
+    <button class="btn" id="act">Activer</button>
+  </div>
+  <button class="btn" id="retry" style="display:none">Réessayer</button>
+  <p style="font-size:12px;color:#667;margin:12px 0 0">Pour obtenir un code : Orange Money 64590931<br>HIEN A LANDRY</p>
+  <button class="x" id="close" style="display:none">Fermer</button>
+</div></div>
+<script>
+(function(){
+"use strict";
+var CFG={url:"https://weiuzyvrvppwhridfiit.supabase.co",key:"sb_publishable_fGT2X_4YUYmF3KrN3AjUcQ_gf7Bgem3"};
+var L=function(id){return document.getElementById(id);};
+var AL="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+var norm=function(r){return r.toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");};
+var fmt=function(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
+var ST={mode:"loading",left:0,exp:null,unl:false},pending=0,manual=false,busy=false,tick=0;
+var dev="";try{dev=localStorage.getItem("eps_exam_dev")||"";}catch(e){}
+if(!dev){
+  dev=Array.from(crypto.getRandomValues(new Uint8Array(20))).map(function(b){return AL[b%32];}).join("");
+  try{localStorage.setItem("eps_exam_dev",dev);}catch(e){}
+}
+async function rpc(fn,body){
+  var r=await fetch(CFG.url+"/rest/v1/rpc/"+fn,{method:"POST",
+    headers:Object.assign({"Content-Type":"application/json",apikey:CFG.key},CFG.key.indexOf("eyJ")===0?{Authorization:"Bearer "+CFG.key}:{}),
+    body:JSON.stringify(body)});
+  if(!r.ok)throw new Error("http "+r.status);
+  return r.json();
+}
+async function sync(){
+  if(busy)return;
+  busy=true;
+  var add=Math.min(pending,120);
+  try{
+    var j=await rpc("app_status_examens",{p_device:dev,p_add:add});
+    pending-=add;
+    ST={mode:j.mode,left:j.left||0,exp:j.exp||null,unl:!!j.unl};
+  }catch(e){ST.mode="offline";}
+  busy=false;refresh();
+}
+function show(t,m,codeBox,retry,closable){
+  L("lt").textContent=t;L("lm").textContent=m;
+  L("cbox").style.display=codeBox?"":"none";
+  L("retry").style.display=retry?"":"none";
+  L("close").style.display=closable?"":"none";
+  L("lock").style.display="flex";
+}
+function refresh(){
+  var m=ST.mode,st=L("stxt");
+  L("sbtn").style.display=m==="trial"?"":"none";
+  if(m==="ok"){
+    st.textContent=ST.unl?"Accès illimité ✔":"Accès valide jusqu'au "+new Date(ST.exp).toLocaleDateString("fr-FR");
+    L("lock").style.display="none";return;
+  }
+  if(m==="trial"){
+    st.textContent="Essai gratuit : "+fmt(ST.left)+" restantes";
+    if(manual)show("Entrer un code","Un code ne fonctionne que sur un seul téléphone.",true,false,true);
+    else L("lock").style.display="none";
+    return;
+  }
+  if(m==="expired"){st.textContent="Accès expiré";show("Accès expiré","Contactez le concepteur pour obtenir un nouveau code.",true,false,false);return;}
+  if(m==="locked"){st.textContent="Essai terminé";show("Essai gratuit terminé","Entrez votre code d'accès pour continuer.",true,false,false);return;}
+  if(m==="offline"){st.textContent="Hors connexion";show("Connexion Internet requise","Cette application fonctionne uniquement avec Internet. Activez vos données mobiles ou le Wi-Fi.",false,true,false);return;}
+  st.textContent="Chargement…";show("Chargement…","",false,false,false);
+}
+L("act").onclick=async function(){
+  var e=L("err"),b=L("act");
+  e.textContent="";b.disabled=true;
+  try{
+    var j=await rpc("activate_code_examens",{p_code:L("code").value,p_device:dev});
+    if(!j.ok){e.textContent=j.msg||"Code refusé.";}
+    else{
+      manual=false;L("code").value="";
+      await sync();
+      if(ST.mode!=="ok"&&ST.mode!=="offline")e.textContent="Ce code n'est plus valable.";
+    }
+  }catch(x){e.textContent="Connexion Internet requise.";}
+  b.disabled=false;
+};
+L("retry").onclick=sync;
+L("sbtn").onclick=function(){manual=true;refresh();};
+L("close").onclick=function(){manual=false;refresh();};
+L("code").addEventListener("input",function(){
+  var v=norm(this.value).slice(0,16);this.value=v.replace(/(.{4})(?=.)/g,"$1-");
+});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)sync();});
+window.addEventListener("online",sync);
+setInterval(function(){
+  tick++;
+  if(!document.hidden&&ST.mode==="trial"){
+    pending++;ST.left=Math.max(0,ST.left-1);
+    if(ST.left===0)sync();
+  }
+  if(tick%15===0)sync();
+  refresh();
+},1000);
+refresh();sync();
+})();
+</script>
+</body>
+</html>
