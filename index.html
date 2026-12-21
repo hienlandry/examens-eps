@@ -49,6 +49,8 @@ hr{border:0;border-top:1px solid #dde4ee}
 .tile .n{display:inline-block;margin-top:8px}
 .pc{display:grid;grid-template-columns:1fr repeat(3,64px);gap:5px;align-items:center;margin-top:5px;font-size:12px}
 .pc input{padding:6px}
+.pc select{padding:6px 2px;font-size:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
 #status{background:#fff;border-bottom:1px solid #d5dcea;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px;color:#1b2430}
 #status button{background:none;border:1px solid #0b3a8f;color:#0b3a8f;border-radius:6px;padding:4px 8px;font-size:12px}
 #lock{position:fixed;inset:0;background:rgba(11,58,143,.97);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999}
@@ -353,12 +355,13 @@ function renderAtelier(k){
  $('s_atel').innerHTML=h;
  C().forEach(function(c){if($('rr-'+c.id))updRow(c.id);});
 }
+function selN(cur,mx,h){var v=String(cur===undefined||cur===null?'':cur),o='<option value="">—</option>',f=(v===''),i,on;for(i=1;i<=mx;i++){on=(v!==''&&Number(v.replace(',','.'))===i);if(on)f=true;o+='<option value="'+i+'"'+(on?' selected':'')+'>'+i+'</option>';}if(!f)o+='<option value="'+esc(v)+'" selected>'+esc(v)+'</option>';return '<select onchange="'+h+'">'+o+'</select>';}
 function procHTML(c,k){
  var id=c.id,d=c.d[k],cr=CRIT3[k==='poi'?'poi':'saut'];
  return '<label style="margin-top:8px">Note du processus /20<input id="pr-'+id+'" inputmode="decimal" value="'+esc(d.proc)+'" oninput="setProc(\''+id+'\',\''+k+'\',this.value)"></label>'+
-  '<details style="margin-top:6px"><summary class="small">Détail du processus (critères par essai)</summary>'+
+  '<details open style="margin-top:6px"><summary class="small">Détail du processus (critères par essai)</summary>'+
   '<div class="pc"><span></span><b>Essai 1</b><b>Essai 2</b><b>Essai 3</b></div>'+
-  cr.map(function(q,ci){return '<div class="pc"><span>'+q[0]+' /'+q[1]+'</span>'+[0,1,2].map(function(e){return '<input inputmode="decimal" placeholder="/'+q[1]+'" value="'+esc(d.pc[e][ci])+'" oninput="setPc(\''+id+'\',\''+k+'\','+e+','+ci+','+q[1]+',this)">';}).join('')+'</div>';}).join('')+
+  cr.map(function(q,ci){return '<div class="pc"><span>'+q[0]+' /'+q[1]+'</span>'+[0,1,2].map(function(e){return selN(d.pc[e][ci],q[1],'setPc(\''+id+'\',\''+k+'\','+e+','+ci+','+q[1]+',this)');}).join('')+'</div>';}).join('')+
   '<div class="small" style="margin-top:4px">Le processus est la moyenne des notes /20 des essais saisis.</div></details>';
 }
 function inputsHTML(c,a,mode){
@@ -370,7 +373,7 @@ function inputsHTML(c,a,mode){
    '<div class="grid3">'+[1,2,3].map(function(n){return '<label>'+(n===1?'1er':n+'ème')+' essai<input inputmode="decimal" value="'+esc(d['e'+n])+'" oninput="setD(\''+id+'\',\''+k+'\',\'e'+n+'\',this.value)"></label>';}).join('')+'</div>';
   return p+(X.type==='three'?procHTML(c,k):'');
  }
- if(mode==='crit')return '<div class="grid4">'+GC.map(function(g,n){return '<label>'+g[0].split(' ')[0]+' /'+g[1]+'<input inputmode="decimal" value="'+esc(d['c'+(n+1)])+'" oninput="setD(\''+id+'\',\'gym\',\'c'+(n+1)+'\',this.value)"></label>';}).join('')+'</div>';
+ if(mode==='crit')return '<div class="g2">'+GC.map(function(g,n){return '<label>'+g[0]+' /'+g[1]+selN(d['c'+(n+1)],g[1],'setD(\''+id+'\',\'gym\',\'c'+(n+1)+'\',this.value)')+'</label>';}).join('')+'</div>';
  return '<label>Note de gymnastique /20<input inputmode="decimal" value="'+esc(d.note)+'" oninput="setD(\''+id+'\',\'gym\',\'note\',this.value)"></label>';
 }
 function setD(id,k,f,v){
